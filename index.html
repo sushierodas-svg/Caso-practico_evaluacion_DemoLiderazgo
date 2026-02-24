@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso Práctico: Liderazgo en Comunicación</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #244b5a 0%, #1a3848 60%, #993921 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .encabezado {
+            background: linear-gradient(135deg, #244b5a 0%, #1a3848 50%, #993921 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .encabezado::before {
+            content: ''; position: absolute; top: -40px; right: -40px;
+            width: 200px; height: 200px; border-radius: 50%;
+            background: rgba(247,190,0,0.1);
+        }
+        .encabezado::after {
+            content: ''; position: absolute; bottom: -25px; left: 30px;
+            width: 130px; height: 130px; border-radius: 50%;
+            background: rgba(219,96,21,0.12);
+        }
+        .encabezado .tag {
+            display: inline-block;
+            background: #f7be00; color: #244b5a;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            padding: 4px 14px; border-radius: 20px; margin-bottom: 14px;
+        }
+        .encabezado h1 { font-size: 2em; margin-bottom: 8px; text-shadow: 2px 2px 6px rgba(0,0,0,0.3); }
+        .encabezado > p { font-size: 0.95em; opacity: 0.88; }
+
+        /* CONTENIDO */
+        .contenido { padding: 36px 32px; }
+
+        /* INSTRUCCIÓN */
+        .bloque-instruccion {
+            background: #f0f8ff;
+            border-left: 5px solid #db6015;
+            border-radius: 6px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            font-size: 0.95em;
+        }
+        .bloque-instruccion strong { color: #db6015; }
+
+        .nota-entrega {
+            background: #e8f5ee; border-left: 5px solid #2e7d52;
+            border-radius: 6px; padding: 15px 20px; margin-bottom: 26px;
+            font-size: 0.93em; color: #1a4030;
+        }
+        .nota-entrega strong { color: #2e7d52; }
+
+        /* SITUACIÓN */
+        .situacion-card {
+            background: linear-gradient(135deg, #244b5a, #1c3a49);
+            border-radius: 12px;
+            padding: 26px 28px;
+            margin-bottom: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+        .situacion-card::after {
+            content: '💬';
+            position: absolute; right: 24px; top: 20px;
+            font-size: 3em; opacity: 0.12;
+        }
+        .situacion-card .s-tag {
+            display: inline-block;
+            background: rgba(247,190,0,0.2); color: #f7be00;
+            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            padding: 3px 11px; border-radius: 20px; margin-bottom: 14px;
+        }
+        .situacion-card h3 { color: white; font-size: 1.1em; margin-bottom: 12px; }
+        .situacion-card p { color: rgba(255,255,255,0.88); font-size: 0.95em; line-height: 1.7; }
+        .situacion-card .impulso {
+            background: rgba(219,96,21,0.25);
+            border-left: 4px solid #db6015;
+            border-radius: 0 8px 8px 0;
+            padding: 11px 14px;
+            margin-top: 14px;
+            color: #ffd0a8;
+            font-style: italic;
+            font-size: 0.92em;
+        }
+
+        /* PREGUNTA */
+        .pregunta-card {
+            background: #fafcfe;
+            border: 1.5px solid #d0dfe8;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .pregunta-card:focus-within {
+            border-color: #db6015;
+            box-shadow: 0 4px 18px rgba(219,96,21,0.1);
+        }
+        .pregunta-label {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+        }
+        .pregunta-icono {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #db6015, #993921);
+            color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .pregunta-titulo { font-size: 1.05em; font-weight: 700; color: #244b5a; line-height: 1.4; }
+        .pregunta-hint { font-size: 0.85em; color: #7a9aaa; font-style: italic; font-weight: 400; margin-top: 3px; }
+
+        /* GUÍA 3 PASOS */
+        .guia-pasos {
+            display: flex; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .paso {
+            flex: 1; min-width: 180px;
+            background: white;
+            border: 1.5px solid #d0dfe8;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex; align-items: flex-start; gap: 10px;
+        }
+        .paso-num {
+            min-width: 26px; height: 26px;
+            background: #244b5a; color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; flex-shrink: 0;
+        }
+        .paso-texto { font-size: 0.85em; color: #4a6070; line-height: 1.4; }
+        .paso-texto strong { color: #244b5a; display: block; margin-bottom: 2px; }
+
+        .texto-respuesta {
+            width: 100%; min-height: 130px;
+            border: 1.5px solid #d0dfe8; border-radius: 8px;
+            padding: 12px 14px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95em; line-height: 1.7; color: #333;
+            background: white; resize: vertical; transition: border-color 0.2s;
+        }
+        .texto-respuesta:focus { outline: none; border-color: #db6015; }
+        .texto-respuesta::placeholder { color: #b0c4ce; }
+
+        .contador-fila {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 8px; flex-wrap: wrap; gap: 8px;
+        }
+        .contador-texto { display: flex; gap: 14px; font-size: 0.85em; color: #7a9aaa; font-weight: 600; }
+        .contador-num {
+            background: #244b5a; color: white;
+            padding: 2px 10px; border-radius: 12px; font-size: 0.85em;
+        }
+        .contador-num.ok { background: #2e7d52; }
+        .contador-num.warn { background: #db6015; }
+        .contador-num.error { background: #993921; }
+        .lineas-info { font-size: 0.82em; color: #aabbc8; font-style: italic; }
+
+        /* RÚBRICA */
+        .rubrica-card {
+            background: #fafcfe;
+            border: 1.5px solid #d0dfe8;
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
+        }
+        .rubrica-card h3 {
+            color: #244b5a; font-size: 1em; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 8px;
+            border-bottom: 2px solid #f7be00; padding-bottom: 8px;
+        }
+        .rubrica-grid {
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .rubrica-fila {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 10px 13px;
+            background: white;
+            border: 1px solid #e8eef2;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+        .rubrica-fila:hover { background: #f0f8ff; }
+        .rubrica-puntaje {
+            min-width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; font-weight: 700; flex-shrink: 0;
+            color: white;
+        }
+        .p5 { background: #2e7d52; }
+        .p4 { background: #558b2f; }
+        .p3 { background: #f9a825; }
+        .p2 { background: #db6015; }
+        .p1 { background: #c62828; }
+        .p0 { background: #78909c; }
+        .rubrica-desc { font-size: 0.88em; color: #4a6070; line-height: 1.5; }
+        .rubrica-desc strong { color: #244b5a; }
+
+        /* BOTONES */
+        .botones-accion { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+        .btn-evaluar {
+            flex: 1; min-width: 200px; padding: 17px 24px;
+            background: linear-gradient(135deg, #db6015, #993921);
+            color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em; font-weight: 700; border: none; border-radius: 12px; cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(219,96,21,0.35);
+        }
+        .btn-evaluar:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(219,96,21,0.4); }
+        .btn-evaluar:disabled { background: linear-gradient(135deg,#aaa,#888); box-shadow:none; cursor:not-allowed; }
+        .btn-reiniciar {
+            padding: 17px 22px; background: transparent; color: #993921;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95em; font-weight: 600;
+            border: 2px solid #993921; border-radius: 12px; cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-reiniciar:hover { background: rgba(153,57,33,0.07); }
+
+        /* RESULTADO */
+        .resultado-final { display: none; margin-top: 10px; }
+        .resultado-final.mostrar { display: block; }
+
+        .puntaje-grande {
+            background: linear-gradient(135deg, #244b5a, #1a3848);
+            border-radius: 14px;
+            padding: 28px 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .puntaje-grande::before {
+            content: ''; position: absolute; top: -30px; right: -30px;
+            width: 150px; height: 150px; border-radius: 50%;
+            background: rgba(247,190,0,0.08);
+        }
+        .puntaje-grande .label {
+            font-size: 0.78em; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.5px; color: rgba(255,255,255,0.6); margin-bottom: 8px;
+        }
+        .puntaje-grande .numero {
+            font-size: 4.5em; font-weight: 700; line-height: 1;
+            color: white; text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .puntaje-grande .de-cinco {
+            font-size: 1.4em; color: rgba(255,255,255,0.5); margin-left: 4px;
+        }
+        .puntaje-grande .nivel {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 5px 18px; border-radius: 20px;
+            font-size: 0.92em; font-weight: 700;
+        }
+        .nivel-5 { background: rgba(46,125,82,0.3); color: #7dffc2; border: 1.5px solid rgba(46,125,82,0.5); }
+        .nivel-4 { background: rgba(85,139,47,0.3); color: #b8ff80; border: 1.5px solid rgba(85,139,47,0.5); }
+        .nivel-3 { background: rgba(249,168,37,0.3); color: #ffe08a; border: 1.5px solid rgba(249,168,37,0.5); }
+        .nivel-2 { background: rgba(219,96,21,0.3); color: #ffc08a; border: 1.5px solid rgba(219,96,21,0.5); }
+        .nivel-1 { background: rgba(198,40,40,0.3); color: #ffaaaa; border: 1.5px solid rgba(198,40,40,0.5); }
+        .nivel-0 { background: rgba(120,144,156,0.3); color: #ccc; border: 1.5px solid rgba(120,144,156,0.5); }
+
+        /* CRITERIOS DE RESULTADO */
+        .resultado-detalle {
+            border: 2px solid #2e7d52;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .detalle-header {
+            background: linear-gradient(135deg, #2e7d52, #1e6040);
+            padding: 18px 22px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .detalle-header .icon { font-size: 26px; }
+        .detalle-header h3 { color: white; font-size: 1.15em; }
+        .detalle-cuerpo { padding: 22px; }
+
+        .criterio-item {
+            background: #e8f5ee; border-left: 4px solid #2e7d52;
+            border-radius: 0 8px 8px 0; padding: 13px 16px; margin-bottom: 12px;
+        }
+        .criterio-titulo { font-weight: 700; color: #1e6040; margin-bottom: 5px; font-size: 0.93em; }
+        .criterio-cal { color: #333; font-size: 0.9em; line-height: 1.55; }
+        .criterio-rec {
+            margin-top: 10px; padding: 9px 12px;
+            background: #fff9e6; border-left: 3px solid #f7be00;
+            border-radius: 4px; font-size: 0.86em; color: #555;
+        }
+        .criterio-rec strong { color: #db6015; }
+
+        .criterio-alerta {
+            background: #fff3f0; border-left: 4px solid #c62828;
+        }
+        .criterio-alerta .criterio-titulo { color: #c62828; }
+
+        .mensaje-general {
+            background: linear-gradient(135deg, #e8f5ee, #d4ece0);
+            border: 1px solid #b8dcc8; border-radius: 10px;
+            padding: 18px 20px; margin-top: 14px;
+            font-size: 0.97em; color: #1a4030; font-weight: 600; line-height: 1.6;
+        }
+
+        /* DESCARGA */
+        .descarga-zona {
+            margin-top: 20px; padding-top: 20px;
+            border-top: 2px dashed #d0dfe8;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .descarga-zona p { font-size: 0.9em; color: #4a6070; text-align: center; }
+        .btn-descargar {
+            width: 100%; padding: 16px 24px;
+            background: linear-gradient(135deg, #244b5a, #1a3848);
+            color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em; font-weight: 700; border: none; border-radius: 12px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(36,75,90,0.3);
+        }
+        .btn-descargar:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(36,75,90,0.4); }
+        .btn-descargar:disabled { background: linear-gradient(135deg,#aaa,#888); box-shadow:none; cursor:not-allowed; }
+
+        /* DOCUMENTO PARA DESCARGAR */
+        #docuParaDescargar {
+            position: absolute; left: -9999px; top: 0;
+            width: 820px; background: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 0;
+        }
+
+        .pie-pagina {
+            text-align: center; padding: 18px;
+            font-size: 0.8em; color: #aabbc8;
+            border-top: 1px solid #e8eef2; margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .contenido { padding: 20px 16px; }
+            .encabezado h1 { font-size: 1.6em; }
+            .botones-accion { flex-direction: column; }
+            .guia-pasos { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+    <!-- HEADER -->
+    <div class="encabezado">
+        <div class="tag">Liderazgo · Caso Práctico</div>
+        <h1>Liderazgo en Comunicación</h1>
+        <p>Actividad de aplicación &nbsp;·&nbsp; Rúbrica 0–5 puntos</p>
+    </div>
+
+    <div class="contenido">
+
+        <div class="bloque-instruccion">
+            📋 <strong>Instrucciones:</strong> Lee la situación, responde como líder en 4–6 líneas y presiona <strong>"Evaluar mi respuesta"</strong> para conocer tu puntaje. Luego descarga tu reporte y compártelo con tu tutor en la plataforma del curso.
+        </div>
+        <div class="nota-entrega">
+            📤 <strong>¿Cómo entregar?</strong> Descarga tu reporte como imagen y súbelo en la sección de tareas de tu aula virtual, o compártelo con tu tutor según las instrucciones de tu clase.
+        </div>
+
+        <!-- SITUACIÓN -->
+        <div class="situacion-card">
+            <span class="s-tag">📱 Situación del caso</span>
+            <h3>Estás coordinando algo simple por chat…</h3>
+            <p>Ya sea una compra, una entrega, una ayuda en casa o un mini proyecto. Alguien del grupo se atrasa y eso afecta el plan. Sientes ganas de escribir un mensaje sarcástico para "ponerlo en su lugar".</p>
+            <div class="impulso">
+                ⚡ Impulso: escribir algo como "Qué sorpresa que llegas tarde otra vez…" o "Claro, como siempre tú…"
+            </div>
+        </div>
+
+        <!-- PREGUNTA -->
+        <div class="pregunta-card">
+            <div class="pregunta-label">
+                <div class="pregunta-icono">✍️</div>
+                <div>
+                    <div class="pregunta-titulo">En 4–6 líneas, responde como líder:</div>
+                    <div class="pregunta-hint">No uses el sarcasmo. Escribe el mensaje que enviarías al chat.</div>
+                </div>
+            </div>
+
+            <!-- GUÍA 3 PASOS -->
+            <div class="guia-pasos">
+                <div class="paso">
+                    <div class="paso-num">1</div>
+                    <div class="paso-texto">
+                        <strong>Define el hecho</strong>
+                        Sin atacar ni juzgar. Solo lo que pasó.
+                    </div>
+                </div>
+                <div class="paso">
+                    <div class="paso-num">2</div>
+                    <div class="paso-texto">
+                        <strong>Expresa tu interés</strong>
+                        ¿Qué necesitas tú? ¿Qué es importante para el grupo?
+                    </div>
+                </div>
+                <div class="paso">
+                    <div class="paso-num">3</div>
+                    <div class="paso-texto">
+                        <strong>Propón un paso concreto</strong>
+                        ¿Qué harán ahora? ¿Para cuándo?
+                    </div>
+                </div>
+            </div>
+
+            <textarea class="texto-respuesta" id="respuesta" rows="6"
+                placeholder="Escribe aquí tu mensaje de líder…&#10;Ejemplo de estructura: 'Hola [nombre], vi que aún no… Necesito que… ¿Puedes…?'"
+                oninput="actualizarContador()"></textarea>
+            <div class="contador-fila">
+                <div class="contador-texto">
+                    <span>Palabras: <span class="contador-num" id="cntWords">0</span></span>
+                    <span>Líneas aprox.: <span class="contador-num" id="cntLines">0</span></span>
+                </div>
+                <div class="lineas-info">Mínimo 4 líneas · Máximo 6 líneas</div>
+            </div>
+        </div>
+
+        <!-- RÚBRICA -->
+        <div class="rubrica-card">
+            <h3>🏅 Rúbrica de evaluación (0–5 puntos)</h3>
+            <div class="rubrica-grid">
+                <div class="rubrica-fila">
+                    <div class="rubrica-puntaje p5">5</div>
+                    <div class="rubrica-desc"><strong>Excelente líder:</strong> Hechos claros sin juicio, interés legítimo bien expresado, propuesta concreta con qué y cuándo, tono firme y respetuoso en todo momento.</div>
+                </div>
+                <div class="rubrica-fila">
+                    <div class="rubrica-puntaje p4">4</div>
+                    <div class="rubrica-desc"><strong>Muy bien:</strong> Bien logrado en general; falta un poco de precisión en el paso concreto o en la expresión del interés.</div>
+                </div>
+                <div class="rubrica-fila">
+                    <div class="rubrica-puntaje p3">3</div>
+                    <div class="rubrica-desc"><strong>En proceso:</strong> Intención correcta pero la respuesta es general; el acuerdo o paso propuesto no es concreto.</div>
+                </div>
+                <div class="rubrica-fila">
+                    <div class="rubrica-puntaje p2">2</div>
+                    <div class="rubrica-desc"><strong>Necesita mejorar:</strong> Se cuela algún juicio, sarcasmo o queja, o no hay un paso claro de acción.</div>
+                </div>
+                <div class="rubrica-fila">
+                    <div class="rubrica-puntaje p1">1</div>
+                    <div class="rubrica-desc"><strong>Sin liderazgo:</strong> Respuesta agresiva o pasiva; no hay comunicación de liderazgo.</div>
+                </div>
+                <div class="rubrica-fila">
+                    <div class="rubrica-puntaje p0">0</div>
+                    <div class="rubrica-desc"><strong>Sin respuesta:</strong> No escribió nada relevante.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="botones-accion">
+            <button class="btn-evaluar" id="btnEvaluar" onclick="evaluarRespuesta()" disabled>
+                🏅 Evaluar mi respuesta
+            </button>
+            <button class="btn-reiniciar" onclick="reiniciar()">🔄 Limpiar</button>
+        </div>
+
+        <!-- RESULTADO -->
+        <div class="resultado-final" id="resultadoFinal">
+
+            <!-- Puntaje grande -->
+            <div class="puntaje-grande">
+                <div class="label">Tu puntaje</div>
+                <div class="numero" id="numeroPuntaje">0<span class="de-cinco">/5</span></div>
+                <div class="nivel" id="nivelTexto">—</div>
+            </div>
+
+            <!-- Detalle -->
+            <div class="resultado-detalle">
+                <div class="detalle-header">
+                    <div class="icon">📋</div>
+                    <div>
+                        <h3>Retroalimentación detallada</h3>
+                        <p style="color:rgba(255,255,255,0.75);font-size:0.85em;margin-top:2px;">Liderazgo en Comunicación · Caso Práctico</p>
+                    </div>
+                </div>
+                <div class="detalle-cuerpo">
+                    <div id="criteriosEvaluacion"></div>
+                    <div class="mensaje-general" id="mensajeGeneral"></div>
+                    <div class="descarga-zona">
+                        <p>📤 Descarga tu reporte como imagen y compártelo con tu tutor en la plataforma del curso.</p>
+                        <button class="btn-descargar" id="btnDescargar" onclick="descargarReporte()">
+                            💾 Descargar mi reporte
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div><!-- /contenido -->
+
+    <div class="pie-pagina">
+        Liderazgo · Caso Práctico: Comunicación · Material educativo interactivo
+    </div>
+
+</div><!-- /contenedor -->
+
+<!-- DOCUMENTO PARA DESCARGAR -->
+<div id="docuParaDescargar">
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#244b5a,#993921);color:white;padding:36px 30px;text-align:center;">
+        <div style="display:inline-block;background:#f7be00;color:#244b5a;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:12px;">Liderazgo · Caso Práctico</div>
+        <h1 style="font-size:1.7em;margin-bottom:6px;">Liderazgo en Comunicación</h1>
+        <p style="opacity:0.85;font-size:0.88em;">Reporte de Actividad · Rúbrica 0–5</p>
+    </div>
+    <div style="padding:28px 30px;background:white;">
+        <!-- Info -->
+        <div style="display:flex;gap:24px;background:#f0f8ff;border-radius:8px;padding:14px 18px;margin-bottom:22px;">
+            <div><span style="font-size:0.72em;color:#7a9aaa;text-transform:uppercase;letter-spacing:0.8px;font-weight:700;">Estudiante</span><br><strong id="pdfEstudiante" style="color:#244b5a;">—</strong></div>
+            <div><span style="font-size:0.72em;color:#7a9aaa;text-transform:uppercase;letter-spacing:0.8px;font-weight:700;">Fecha</span><br><strong id="pdfFecha" style="color:#244b5a;">—</strong></div>
+            <div><span style="font-size:0.72em;color:#7a9aaa;text-transform:uppercase;letter-spacing:0.8px;font-weight:700;">Puntaje</span><br><strong id="pdfPuntaje" style="color:#244b5a;font-size:1.3em;">—</strong></div>
+            <div><span style="font-size:0.72em;color:#7a9aaa;text-transform:uppercase;letter-spacing:0.8px;font-weight:700;">Nivel</span><br><strong id="pdfNivel" style="color:#244b5a;">—</strong></div>
+        </div>
+        <!-- Respuesta -->
+        <h3 style="color:#244b5a;font-size:0.88em;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;border-bottom:2px solid #db6015;padding-bottom:6px;">✍️ Respuesta del estudiante</h3>
+        <div style="background:#f8fafc;border-left:4px solid #db6015;border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:22px;">
+            <p id="pdfRespuesta" style="font-size:0.88em;color:#333;line-height:1.65;white-space:pre-wrap;"></p>
+        </div>
+        <!-- Retroalimentación -->
+        <h3 style="color:#244b5a;font-size:0.88em;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;border-bottom:2px solid #2e7d52;padding-bottom:6px;">📋 Retroalimentación</h3>
+        <div id="pdfCriterios"></div>
+        <div id="pdfMensaje" style="background:linear-gradient(135deg,#e8f5ee,#d4ece0);border:1px solid #b8dcc8;border-radius:8px;padding:14px 16px;margin-top:12px;font-weight:600;color:#1a4030;font-size:0.85em;line-height:1.55;"></div>
+        <!-- Rúbrica compacta -->
+        <h3 style="color:#244b5a;font-size:0.88em;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;border-bottom:2px solid #f7be00;padding-bottom:6px;margin-top:22px;">🏅 Rúbrica de referencia</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:0.82em;">
+            <tr style="background:#f0f8ff;">
+                <td style="padding:7px 10px;font-weight:700;color:#2e7d52;width:40px;">5</td>
+                <td style="padding:7px 10px;color:#444;">Hechos sin juicio, interés legítimo, propuesta concreta (qué/cuándo), tono firme y respetuoso.</td>
+            </tr>
+            <tr><td style="padding:7px 10px;font-weight:700;color:#558b2f;">4</td><td style="padding:7px 10px;color:#444;">Bien logrado; falta precisión en el paso o en el interés.</td></tr>
+            <tr style="background:#f0f8ff;"><td style="padding:7px 10px;font-weight:700;color:#f9a825;">3</td><td style="padding:7px 10px;color:#444;">Intención correcta pero general; acuerdo poco concreto.</td></tr>
+            <tr><td style="padding:7px 10px;font-weight:700;color:#db6015;">2</td><td style="padding:7px 10px;color:#444;">Se cuela juicio/sarcasmo o no hay paso claro.</td></tr>
+            <tr style="background:#f0f8ff;"><td style="padding:7px 10px;font-weight:700;color:#c62828;">1</td><td style="padding:7px 10px;color:#444;">Agresivo o pasivo; no hay liderazgo en la respuesta.</td></tr>
+            <tr><td style="padding:7px 10px;font-weight:700;color:#78909c;">0</td><td style="padding:7px 10px;color:#444;">Sin respuesta.</td></tr>
+        </table>
+        <div style="margin-top:22px;padding-top:14px;border-top:1px solid #e0e8ef;text-align:center;font-size:0.72em;color:#aabbc8;">
+            Liderazgo · Caso Práctico: Comunicación · Material educativo interactivo
+        </div>
+    </div>
+</div>
+
+<script>
+    let puntajeFinalGlobal = 0;
+
+    function contarPalabras(t) {
+        return t.trim() === '' ? 0 : t.trim().split(/\s+/).length;
+    }
+    function contarLineas(t) {
+        if (t.trim() === '') return 0;
+        // Estimación: dividir por saltos de línea + líneas largas
+        const porSaltos = t.split(/\n/).filter(l => l.trim().length > 0).length;
+        const porPalabras = Math.ceil(contarPalabras(t) / 12);
+        return Math.max(porSaltos, porPalabras);
+    }
+
+    function actualizarContador() {
+        const val = document.getElementById('respuesta').value;
+        const words = contarPalabras(val);
+        const lines = contarLineas(val);
+        const elW = document.getElementById('cntWords');
+        const elL = document.getElementById('cntLines');
+
+        elW.textContent = words;
+        elL.textContent = lines;
+
+        elW.className = 'contador-num' + (words >= 40 ? ' ok' : words >= 20 ? ' warn' : '');
+        elL.className = 'contador-num' + (lines >= 4 && lines <= 6 ? ' ok' : lines > 6 ? ' error' : lines >= 2 ? ' warn' : '');
+
+        document.getElementById('btnEvaluar').disabled = words < 10;
+    }
+
+    function evaluarRespuesta() {
+        const texto = document.getElementById('respuesta').value.trim();
+        const words = contarPalabras(texto);
+        const lines = contarLineas(texto);
+        const t = texto.toLowerCase();
+
+        let puntaje = 0;
+        const criterios = [];
+
+        // ── 1. Detección de sarcasmo / juicio / agresión ──
+        const tieneJuicio = /siempre|nunca|como siempre|otra vez|que sorpresa|increíble que|no me sorprende|qué raro|es tu culpa|por tu culpa|ya me imaginaba|obvio que|claro que tú|irresponsable|negligente|qué mal|eres un|eres una/i.test(texto);
+        const tieneAgresion = /\!{2,}|estoy harto|estoy harta|me tiene|qué fastidio|qué molestia|no puedo creer que tú|no sirves|fallaste|me decepcionas/i.test(texto);
+
+        // ── 2. Define el hecho sin atacar ──
+        const tieneHecho = /llegó tarde|no llegó|no ha llegado|se atrasó|aún no|todavía no|no he recibido|no hemos recibido|pendiente|falta|no está|no apareció|demora|retraso|no se ha|aún falta/i.test(t);
+
+        // ── 3. Expresa interés / necesidad ──
+        const tieneInteres = /necesito|necesitamos|es importante|me importa|nos importa|quiero que|queremos|para el grupo|para que podamos|para continuar|para avanzar|para lograr|para completar|para terminar|cuento con|contamos con|depende de|espero que/i.test(t);
+
+        // ── 4. Propuesta concreta (qué + cuándo) ──
+        const tieneQue = /puedes|podrías|te pido|te pediría|necesito que|me confirmas|confírma|avísame|dime|envía|manda|entrega|completa|resuelve|haz|hazlo/i.test(t);
+        const tieneCuando = /hoy|mañana|esta tarde|esta noche|esta semana|a las|antes de|para el|en \d|en una hora|pronto|cuanto antes|lo antes posible|en los próximos|en \d+ minutos|en \d+ horas|fecha|plazo/i.test(t);
+
+        // ── 5. Tono: usa nombre o saludo ──
+        const tieneNombre = /hola|buen|estimado|estimada|[a-záéíóú]+,/.test(t);
+
+        // ── PUNTUACIÓN ──
+        if (tieneAgresion || (tieneJuicio && !tieneHecho)) {
+            puntaje = 1;
+        } else if (tieneJuicio && tieneHecho) {
+            puntaje = 2;
+        } else {
+            // Base: 1 punto por tener contenido mínimo
+            puntaje = 2;
+            if (tieneHecho)    puntaje += 0.8;
+            if (tieneInteres)  puntaje += 0.8;
+            if (tieneQue)      puntaje += 0.7;
+            if (tieneCuando)   puntaje += 0.7;
+            puntaje = Math.round(puntaje);
+            if (puntaje > 5) puntaje = 5;
+            // Si le faltan los 3 elementos: bajar un punto
+            if (!tieneHecho && !tieneInteres) puntaje = Math.max(1, puntaje - 1);
+        }
+
+        // Ajuste por extensión
+        if (words < 15 && puntaje > 2) puntaje = 2;
+        if (words < 8)  puntaje = Math.min(puntaje, 1);
+
+        puntajeFinalGlobal = puntaje;
+
+        // ── CONSTRUIR CRITERIOS ──
+        // Elemento 1: Hecho sin juicio
+        if (tieneAgresion) {
+            criterios.push({ tipo:'alerta', titulo:'⚠️ Tono agresivo detectado', cal:'Tu mensaje contiene expresiones que pueden sonar como un ataque personal. El liderazgo evita este tipo de lenguaje aunque se esté frustrado.', rec:'Reescribe describiendo solo el hecho concreto: "Todavía no ha llegado el pedido" en lugar de expresar irritación.' });
+        } else if (tieneJuicio) {
+            criterios.push({ tipo:'alerta', titulo:'⚠️ Se detecta juicio o sarcasmo', cal:'Hay frases que generalizan ("siempre", "como siempre") o juzgan a la persona. Eso convierte el mensaje en una crítica personal y baja la calidad del liderazgo.', rec:'Describe solo el hecho concreto: qué pasó, sin calificar a quien se atrasó.' });
+        } else if (tieneHecho) {
+            criterios.push({ tipo:'ok', titulo:'✅ Hecho definido sin juicio', cal:'Describiste lo que ocurrió sin atacar ni juzgar a la persona. Esa es la base del liderazgo en comunicación.', rec:'' });
+        } else {
+            criterios.push({ tipo:'rec', titulo:'🔹 Falta definir el hecho', cal:'No queda claro qué pasó exactamente.', rec:'Empieza mencionando el hecho de forma neutral: "Todavía no recibimos…" o "Veo que aún falta…"' });
+        }
+
+        // Elemento 2: Interés
+        if (tieneInteres) {
+            criterios.push({ tipo:'ok', titulo:'✅ Interés / necesidad expresada', cal:'Comunicaste lo que necesitas o lo que es importante para el grupo. Eso transforma el mensaje de queja en una solicitud legítima.', rec:'' });
+        } else {
+            criterios.push({ tipo:'rec', titulo:'🔹 Falta expresar el interés', cal:'No queda claro por qué esto es importante para ti o para el grupo.', rec:'Agrega una frase como: "Necesito esto para que podamos avanzar" o "Es importante para que el grupo cumpla."' });
+        }
+
+        // Elemento 3: Paso concreto
+        if (tieneQue && tieneCuando) {
+            criterios.push({ tipo:'ok', titulo:'✅ Propuesta concreta (qué y cuándo)', cal:'Propusiste un paso claro: qué se necesita hacer y para cuándo. Así no queda espacio para la ambigüedad.', rec:'' });
+        } else if (tieneQue) {
+            criterios.push({ tipo:'rec', titulo:'🔹 Falta el "cuándo" en tu propuesta', cal:'Mencionaste qué hacer, pero no estableciste un plazo o momento concreto.', rec:'Añade una referencia de tiempo: "¿Puedes confirmarlo hoy antes de las 5?" o "Para mañana en la mañana."' });
+        } else if (tieneCuando) {
+            criterios.push({ tipo:'rec', titulo:'🔹 Falta el "qué" en tu propuesta', cal:'Mencionaste una referencia de tiempo pero no queda claro qué acción específica se espera.', rec:'Especifica: ¿qué exactamente necesitas que haga la persona?' });
+        } else {
+            criterios.push({ tipo:'rec', titulo:'🔹 Falta proponer un paso concreto', cal:'El mensaje no incluye un paso de acción claro con qué hacer ni cuándo.', rec:'Cierra siempre con una solicitud concreta: "¿Puedes confirmar la entrega para esta tarde?"' });
+        }
+
+        // Elemento 4: Extensión
+        if (lines >= 4 && lines <= 6) {
+            criterios.push({ tipo:'ok', titulo:'✅ Extensión adecuada (4–6 líneas)', cal:'Respondiste dentro de la extensión pedida. Un buen mensaje de liderazgo es preciso: ni demasiado corto ni demasiado largo.', rec:'' });
+        } else if (lines < 4) {
+            criterios.push({ tipo:'rec', titulo:'⚠️ Respuesta muy corta', cal:'Tu mensaje tiene menos de 4 líneas. Puede quedar incompleto.', rec:'Desarrolla los tres elementos: hecho, interés y paso concreto para alcanzar las 4–6 líneas.' });
+        } else {
+            criterios.push({ tipo:'rec', titulo:'⚠️ Respuesta muy larga', cal:'Tu mensaje excede las 6 líneas. En comunicación de liderazgo, los mensajes largos pueden perder claridad.', rec:'Sé más directo/a. Quédate con lo esencial: hecho, interés y paso concreto.' });
+        }
+
+        // ── Mensaje general ──
+        let nivel = '', nClass = '', mensaje = '';
+        if (puntaje === 5) {
+            nivel = '🌟 Excelente Líder'; nClass = 'nivel-5';
+            mensaje = '¡Excelente! Tu mensaje muestra los tres elementos del liderazgo en comunicación: hechos claros, interés legítimo y propuesta concreta. Ese equilibrio entre firmeza y respeto es exactamente lo que distingue a un buen líder.';
+        } else if (puntaje === 4) {
+            nivel = '👍 Muy Bien'; nClass = 'nivel-4';
+            mensaje = '¡Muy bien hecho! Tu mensaje tiene la estructura correcta de liderazgo. Pequeños ajustes en la precisión del paso o del interés te llevarían al nivel excelente. Revisa las sugerencias arriba.';
+        } else if (puntaje === 3) {
+            nivel = '📖 En Proceso'; nClass = 'nivel-3';
+            mensaje = 'Buen esfuerzo. Tu intención es la correcta pero el mensaje necesita más concreción. Intenta reescribirlo aplicando los tres pasos de la guía. ¡Puedes lograrlo!';
+        } else if (puntaje === 2) {
+            nivel = '⚠️ Necesita Mejorar'; nClass = 'nivel-2';
+            mensaje = 'Tu mensaje tiene algunos elementos de liderazgo pero también contiene juicios o le falta una propuesta clara de acción. Relee la situación y reescribe enfocándote en hechos, no en juicios.';
+        } else if (puntaje === 1) {
+            nivel = '🔄 Sin Liderazgo Aún'; nClass = 'nivel-1';
+            mensaje = 'La respuesta refleja frustración pero no liderazgo. El reto es comunicar con firmeza y respeto al mismo tiempo. Intenta reescribir usando los tres pasos de la guía. ¡Este ejercicio existe exactamente para esto!';
+        } else {
+            nivel = '— Sin respuesta'; nClass = 'nivel-0';
+            mensaje = 'No se detectó una respuesta válida. Escribe tu mensaje de líder aplicando los tres pasos de la guía.';
+        }
+
+        // ── RENDER PANTALLA ──
+        document.getElementById('numeroPuntaje').innerHTML = `${puntaje}<span class="de-cinco">/5</span>`;
+        document.getElementById('nivelTexto').textContent = nivel;
+        document.getElementById('nivelTexto').className = 'nivel ' + nClass;
+
+        let criteriosHTML = '';
+        criterios.forEach(c => {
+            const esAlerta = c.tipo === 'alerta';
+            const recHTML = c.rec ? `<div class="criterio-rec"><strong>💡 Sugerencia:</strong> ${c.rec}</div>` : '';
+            criteriosHTML += `<div class="criterio-item ${esAlerta ? 'criterio-alerta' : ''}">
+                <div class="criterio-titulo">${c.titulo}</div>
+                <div class="criterio-cal">${c.cal}</div>
+                ${recHTML}
+            </div>`;
+        });
+        document.getElementById('criteriosEvaluacion').innerHTML = criteriosHTML;
+        document.getElementById('mensajeGeneral').textContent = mensaje;
+
+        // ── PREPARAR PDF ──
+        const hoy = new Date().toLocaleDateString('es-GT', { year:'numeric', month:'long', day:'numeric' });
+        document.getElementById('pdfFecha').textContent = hoy;
+        document.getElementById('pdfPuntaje').textContent = puntaje + '/5';
+        document.getElementById('pdfNivel').textContent = nivel;
+        document.getElementById('pdfRespuesta').textContent = texto;
+
+        let pdfCrit = '';
+        criterios.forEach(c => {
+            const recPDF = c.rec ? `<p style="margin-top:7px;padding:7px 9px;background:#fff9e6;border-left:3px solid #f7be00;font-size:0.8em;color:#555;"><strong>💡 Sugerencia:</strong> ${c.rec}</p>` : '';
+            pdfCrit += `<div style="margin-bottom:10px;padding:10px 13px;background:${c.tipo==='alerta'?'#fff3f0':'#e8f5ee'};border-left:4px solid ${c.tipo==='alerta'?'#c62828':'#2e7d52'};border-radius:0 6px 6px 0;">
+                <p style="font-weight:700;color:${c.tipo==='alerta'?'#c62828':'#1e6040'};margin-bottom:3px;font-size:0.83em;">${c.titulo}</p>
+                <p style="font-size:0.82em;color:#333;line-height:1.5;">${c.cal}</p>
+                ${recPDF}
+            </div>`;
+        });
+        document.getElementById('pdfCriterios').innerHTML = pdfCrit;
+        document.getElementById('pdfMensaje').textContent = mensaje;
+
+        // ── MOSTRAR ──
+        document.getElementById('resultadoFinal').classList.add('mostrar');
+        setTimeout(() => document.getElementById('resultadoFinal').scrollIntoView({ behavior:'smooth' }), 300);
+    }
+
+    function descargarReporte() {
+        const nombre = prompt('Escribe tu nombre para incluirlo en el reporte:');
+        if (!nombre || nombre.trim() === '') {
+            alert('Debes ingresar tu nombre para descargar el reporte.');
+            return;
+        }
+        document.getElementById('pdfEstudiante').textContent = nombre.trim();
+
+        const btn = document.getElementById('btnDescargar');
+        btn.disabled = true;
+        btn.textContent = '⏳ Generando reporte…';
+
+        setTimeout(() => {
+            html2canvas(document.getElementById('docuParaDescargar'), {
+                scale: 2, useCORS: true, allowTaint: true,
+                backgroundColor: '#ffffff', logging: false
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png', 0.95);
+                link.download = `Liderazgo_CasoPractico_${nombre.trim().replace(/\s+/g,'_')}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                btn.disabled = false;
+                btn.textContent = '💾 Descargar mi reporte';
+                alert('✅ Reporte descargado como imagen PNG.\n\nCompártelo con tu tutor en la plataforma del curso.');
+            }).catch(err => {
+                btn.disabled = false;
+                btn.textContent = '💾 Descargar mi reporte';
+                alert('❌ Error al generar el reporte. Intenta nuevamente.\n\n' + err.message);
+            });
+        }, 300);
+    }
+
+    function reiniciar() {
+        if (!confirm('¿Deseas limpiar la respuesta y el resultado?')) return;
+        document.getElementById('respuesta').value = '';
+        document.getElementById('cntWords').textContent = '0';
+        document.getElementById('cntWords').className = 'contador-num';
+        document.getElementById('cntLines').textContent = '0';
+        document.getElementById('cntLines').className = 'contador-num';
+        document.getElementById('resultadoFinal').classList.remove('mostrar');
+        document.getElementById('btnEvaluar').disabled = true;
+        window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    document.getElementById('pdfFecha').textContent = new Date().toLocaleDateString('es-GT');
+</script>
+</body>
+</html>
